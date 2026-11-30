@@ -1,0 +1,49 @@
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+BUTTON  type=submit max= req=undefined
+BUTTON  type=submit max= req=undefined
+BUTTON  type=button max= req=undefined
+BUTTON nav-categories type=button max= req=undefined
+BUTTON language-select type=button max= req=undefined
+INPUT first-name type=text max= req=false
+INPUT last-name type=text max= req=false
+INPUT dob type=text max= req=false
+SELECT country type=select-one max= req=false
+INPUT postal_code type=text max= req=false
+INPUT house_number type=text max= req=false
+INPUT street type=text max= req=false
+INPUT city type=text max= req=false
+INPUT state type=text max= req=false
+INPUT phone type=text max= req=false
+INPUT email type=text max= req=false
+INPUT password type=password max= req=false
+BUTTON  type=button max= req=undefined
+BUTTON register-submit type=submit max= req=undefined
+BUTTON chat-toggle type=submit max= req=undefined
+BUTTON live-activity-toggle type=button max= req=undefined
+[shot] shots/s01-recon-register.png
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+BUTTON  type=submit max=
+BUTTON  type=submit max=
+BUTTON  type=button max=
+BUTTON nav-categories type=button max=
+BUTTON language-select type=button max=
+INPUT first-name type=text max=
+INPUT last-name type=text max=
+INPUT email type=email max=
+SELECT subject type=select-one max=
+TEXTAREA message type=textarea max=
+INPUT attachment type=file max=
+INPUT contact-submit type=submit max=
+BUTTON chat-toggle type=submit max=
+BUTTON live-activity-toggle type=button max=
+[shot] shots/s01-recon-contact.png

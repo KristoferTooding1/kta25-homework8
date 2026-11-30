@@ -1,0 +1,109 @@
+
+=== CASE empty
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.warning] The resource https://practicesoftwaretesting.com/assets/img/barn-2400x1600.avif was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+url=https://practicesoftwaretesting.com/auth/register
+errs=["first-name-error: First name is required","last-name-error: Last name is required","dob-error: Please enter a valid date in YYYY-MM-DD format.\nDate of Birth is required","country-error: Country is required","postal_code-error: Postcode is required","house_number-error: House number is required","street-error: Street is required","city-error: City is required","state-error: State is required","phone-error: Phone is required.","email-error: Email is required","password-error: Password is required\nPassword must be minimal 6 characters long.\nPassword can not include invalid characters."]
+[shot] shots/s02-register-empty.png
+
+=== CASE one_char
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+[net] POST https://api.practicesoftwaretesting.com/users/register -> 201 req={"first_name":"A","last_name":"B","dob":"1995-05-05","phone":"1","email":"a1796067025707@x.io","password":"Str0ng!Pass#9","address":{"street":"Main","city":"C","state":"E","country":"EE","postal_code":"10111"}} res=
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+url=https://practicesoftwaretesting.com/auth/login
+errs=[]
+[shot] shots/s02-register-one_char.png
+
+=== CASE too_long_name
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+[console.error] Failed to load resource: the server responded with a status of 422 ()
+[net] POST https://api.practicesoftwaretesting.com/users/register -> 422 req={"first_name":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","last_name":"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB res={"first_name":["The first name field must not be greater than 40 characters."],"last_name":["The last name field must not be greater than 20 characters."]}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+url=https://practicesoftwaretesting.com/auth/register
+errs=["register-error: The first name field must not be greater than 40 characters.\nThe last name field must not be greater than 20 characters."]
+[shot] shots/s02-register-too_long_name.png
+
+=== CASE dob_future
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+[console.error] Failed to load resource: the server responded with a status of 422 ()
+[net] POST https://api.practicesoftwaretesting.com/users/register -> 422 req={"first_name":"Kris","last_name":"Tester","dob":"2030-01-01","phone":"5551234","email":"f1796067025707@x.io","password":"Str0ng!Pass#9","address":{"street":"Main","city":"Tallinn","state":"Harju","country":"EE","postal_code":"10111"}} res={"dob":["Customer must be 18 years old."]}
+url=https://practicesoftwaretesting.com/auth/register
+errs=["register-error: Customer must be 18 years old."]
+[shot] shots/s02-register-dob_future.png
+
+=== CASE dob_today
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+[console.error] Failed to load resource: the server responded with a status of 422 ()
+[net] POST https://api.practicesoftwaretesting.com/users/register -> 422 req={"first_name":"Kris","last_name":"Tester","dob":"2026-11-30","phone":"5551234","email":"t1796067025707@x.io","password":"Str0ng!Pass#9","address":{"street":"Main","city":"Tallinn","state":"Harju","country":"EE","postal_code":"10111"}} res={"dob":["Customer must be 18 years old."]}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+url=https://practicesoftwaretesting.com/auth/register
+errs=["register-error: Customer must be 18 years old."]
+[shot] shots/s02-register-dob_today.png
+
+=== CASE dob_1800
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 422 ()
+[net] POST https://api.practicesoftwaretesting.com/users/register -> 422 req={"first_name":"Kris","last_name":"Tester","dob":"1800-01-01","phone":"5551234","email":"o1796067025707@x.io","password":"Str0ng!Pass#9","address":{"street":"Main","city":"Tallinn","state":"Harju","country":"EE","postal_code":"10111"}} res={"dob":["Customer must be younger than 75 years old."]}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+url=https://practicesoftwaretesting.com/auth/register
+errs=["register-error: Customer must be younger than 75 years old."]
+[shot] shots/s02-register-dob_1800.png
+
+=== CASE dob_invalid_feb30
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+url=https://practicesoftwaretesting.com/auth/register
+errs=["dob-error: Please enter a valid date in YYYY-MM-DD format."]
+[shot] shots/s02-register-dob_invalid_feb30.png
+
+=== CASE phone_letters
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+[net] GET https://api.practicesoftwaretesting.com/postcode-lookup?country=EE&postcode=10111&house_number=1 -> 200 res={"street":"Botsford Mill","house_number":"1","city":"South Marco","state":"Alaska","country":"EE","postcode":"10111"}
+url=https://practicesoftwaretesting.com/auth/register
+errs=["phone-error: Only numbers are allowed."]
+[shot] shots/s02-register-phone_letters.png

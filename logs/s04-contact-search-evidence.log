@@ -1,0 +1,82 @@
+=== contact empty
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+["first-name-error: First name is required","last-name-error: Last name is required","email-error: Email is required","subject-error: Subject is required","message-error: Message is required"]
+=== contact 1-char message
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+["message-error: Message must be minimal 50 characters"]
+=== contact 5000-char message
+[console.error] Failed to load resource: the server responded with a status of 422 ()
+[net] POST https://api.practicesoftwaretesting.com/messages -> 422 req={"name":"A B","subject":"customer-service","message":"MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM res={"message":["The message field must not be greater than 250 characters."]}
+["alert alert-danger: The message field must not be greater than 250 characters."]
+[shot] shots/s04-contact-search-evidence-contact-long.png
+=== search "" len=0
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] QUERY https://api.practicesoftwaretesting.com/products -> 200 req={"page":"1","between":"price,1,100","is_rental":"false"} res={"current_page":1,"data":[{"id":"01M8PX8Q74S82D8PR8VBWN0Y16","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold e
+[net] GET https://api.practicesoftwaretesting.com/brands -> 200 res=[{"id":"01M8PX8PTTE496S04S0VA3BEWJ","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01M8PX8PTTE496S04S0VA3BEWK","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+[net] GET https://api.practicesoftwaretesting.com/categories/tree -> 200 res=[{"id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","name":"Hand Tools","slug":"hand-tools","parent_id":null,"sub_categories":[{"id":"01M8PX8Q64P8CT7NFC66SR2YFY","name":"Hammer","slug":"hammer","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YFZ","name":"Hand Saw","slug":"hand-saw","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YG0","name":"Wrench","slug":"wrench","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YG1","name":"Screwdriver","slug":"screwdriver","parent_id":"01M8PX8Q
+[net] GET https://api.practicesoftwaretesting.com/product-specs/names -> 200 res=[{"name":"Adjustable","values":["Yes"],"unit":null},{"name":"Anti-fog","values":["Yes"],"unit":null},{"name":"Battery","values":["2.0","3.0","4.0","5.0"],"unit":"Ah"},{"name":"Belt Size","values":["76x533"],"unit":"mm"},{"name":"Belt Speed","values":["380"],"unit":"m\/min"},{"name":"Blade Diameter","values":["190"],"unit":"mm"},{"name":"Blade Length","values":["500"],"unit":"mm"},{"name":"Blade Width","values":["19","25"],"unit":"mm"},{"name":"Chuck Size","values":["10","13"],"unit":"mm"},{"name":"Cut Resistance","values":["Level 3"],"unit":null},{"name":"Dimensions","values":["1400x500x850","
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+["Combination Pliers","Pliers","Bolt Cutters","Long Nose Pliers"]
+=== search "x" len=1
+[net] GET https://api.practicesoftwaretesting.com/categories/tree -> 200 res=[{"id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","name":"Hand Tools","slug":"hand-tools","parent_id":null,"sub_categories":[{"id":"01M8PX8Q64P8CT7NFC66SR2YFY","name":"Hammer","slug":"hammer","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YFZ","name":"Hand Saw","slug":"hand-saw","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YG0","name":"Wrench","slug":"wrench","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YG1","name":"Screwdriver","slug":"screwdriver","parent_id":"01M8PX8Q
+[net] GET https://api.practicesoftwaretesting.com/brands -> 200 res=[{"id":"01M8PX8PTTE496S04S0VA3BEWJ","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01M8PX8PTTE496S04S0VA3BEWK","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+[net] GET https://api.practicesoftwaretesting.com/product-specs/names -> 200 res=[{"name":"Adjustable","values":["Yes"],"unit":null},{"name":"Anti-fog","values":["Yes"],"unit":null},{"name":"Battery","values":["2.0","3.0","4.0","5.0"],"unit":"Ah"},{"name":"Belt Size","values":["76x533"],"unit":"mm"},{"name":"Belt Speed","values":["380"],"unit":"m\/min"},{"name":"Blade Diameter","values":["190"],"unit":"mm"},{"name":"Blade Length","values":["500"],"unit":"mm"},{"name":"Blade Width","values":["19","25"],"unit":"mm"},{"name":"Chuck Size","values":["10","13"],"unit":"mm"},{"name":"Cut Resistance","values":["Level 3"],"unit":null},{"name":"Dimensions","values":["1400x500x850","
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] QUERY https://api.practicesoftwaretesting.com/products -> 200 req={"page":"1","between":"price,1,100","is_rental":"false"} res={"current_page":1,"data":[{"id":"01M8PX8Q74S82D8PR8VBWN0Y16","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold e
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+["Combination Pliers","Pliers","Bolt Cutters","Long Nose Pliers"]
+=== search "ZZZZZZZZZZZZZZZZZZZZ" len=1000
+[net] GET https://api.practicesoftwaretesting.com/brands -> 200 res=[{"id":"01M8PX8PTTE496S04S0VA3BEWJ","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01M8PX8PTTE496S04S0VA3BEWK","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+[net] GET https://api.practicesoftwaretesting.com/product-specs/names -> 200 res=[{"name":"Adjustable","values":["Yes"],"unit":null},{"name":"Anti-fog","values":["Yes"],"unit":null},{"name":"Battery","values":["2.0","3.0","4.0","5.0"],"unit":"Ah"},{"name":"Belt Size","values":["76x533"],"unit":"mm"},{"name":"Belt Speed","values":["380"],"unit":"m\/min"},{"name":"Blade Diameter","values":["190"],"unit":"mm"},{"name":"Blade Length","values":["500"],"unit":"mm"},{"name":"Blade Width","values":["19","25"],"unit":"mm"},{"name":"Chuck Size","values":["10","13"],"unit":"mm"},{"name":"Cut Resistance","values":["Level 3"],"unit":null},{"name":"Dimensions","values":["1400x500x850","
+[net] GET https://api.practicesoftwaretesting.com/categories/tree -> 200 res=[{"id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","name":"Hand Tools","slug":"hand-tools","parent_id":null,"sub_categories":[{"id":"01M8PX8Q64P8CT7NFC66SR2YFY","name":"Hammer","slug":"hammer","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YFZ","name":"Hand Saw","slug":"hand-saw","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YG0","name":"Wrench","slug":"wrench","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YG1","name":"Screwdriver","slug":"screwdriver","parent_id":"01M8PX8Q
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] QUERY https://api.practicesoftwaretesting.com/products -> 200 req={"page":"1","between":"price,1,100","is_rental":"false"} res={"current_page":1,"data":[{"id":"01M8PX8Q74S82D8PR8VBWN0Y16","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold e
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+["Combination Pliers","Pliers","Bolt Cutters","Long Nose Pliers"]
+=== search "<b>pliers</b>" len=13
+[net] GET https://api.practicesoftwaretesting.com/brands -> 200 res=[{"id":"01M8PX8PTTE496S04S0VA3BEWJ","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01M8PX8PTTE496S04S0VA3BEWK","name":"MightyCraft Hardware","slug":"mightycraft-hardware"}]
+[net] GET https://api.practicesoftwaretesting.com/product-specs/names -> 200 res=[{"name":"Adjustable","values":["Yes"],"unit":null},{"name":"Anti-fog","values":["Yes"],"unit":null},{"name":"Battery","values":["2.0","3.0","4.0","5.0"],"unit":"Ah"},{"name":"Belt Size","values":["76x533"],"unit":"mm"},{"name":"Belt Speed","values":["380"],"unit":"m\/min"},{"name":"Blade Diameter","values":["190"],"unit":"mm"},{"name":"Blade Length","values":["500"],"unit":"mm"},{"name":"Blade Width","values":["19","25"],"unit":"mm"},{"name":"Chuck Size","values":["10","13"],"unit":"mm"},{"name":"Cut Resistance","values":["Level 3"],"unit":null},{"name":"Dimensions","values":["1400x500x850","
+[net] GET https://api.practicesoftwaretesting.com/categories/tree -> 200 res=[{"id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","name":"Hand Tools","slug":"hand-tools","parent_id":null,"sub_categories":[{"id":"01M8PX8Q64P8CT7NFC66SR2YFY","name":"Hammer","slug":"hammer","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YFZ","name":"Hand Saw","slug":"hand-saw","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YG0","name":"Wrench","slug":"wrench","parent_id":"01M8PX8Q5SWC2RNNPYPCXBBJGH","sub_categories":[]},{"id":"01M8PX8Q64P8CT7NFC66SR2YG1","name":"Screwdriver","slug":"screwdriver","parent_id":"01M8PX8Q
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] QUERY https://api.practicesoftwaretesting.com/products -> 200 req={"page":"1","between":"price,1,100","is_rental":"false"} res={"current_page":1,"data":[{"id":"01M8PX8Q74S82D8PR8VBWN0Y16","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce hand fatigue during extended use and provide a secure hold e
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[net] QUERY https://api.practicesoftwaretesting.com/products/search -> 200 req={"q":"<b>pliers</b>"} res={"current_page":1,"data":[],"from":null,"last_page":1,"per_page":9,"to":null,"total":0}
+["Searched for: <b>pliers</b>","There are no products found."]
+=== evidence pw=Ab1!xyz (len 7)
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+["Password must be minimal 6 characters long."]
+=== evidence pw=Ab1!xyzw (len 8)
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[console.error] ERROR {message: Unauthorized}
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[console.error] Failed to load resource: the server responded with a status of 401 ()
+[net] GET https://api.practicesoftwaretesting.com/users/me -> 401 res={"message":"Unauthorized"}
+[]
