@@ -32,7 +32,19 @@ The error states the rule that is actually enforced, matching the hint and the A
 - With an empty password the field shows "Password must be minimal 6 characters long." together with "Password can not include invalid characters."
 
 **Screenshots**
-<!-- Drag in: evidence-pw-7chars.png, evidence-pw-6chars.png, evidence-pw-8chars.png -->
+**7 characters (`Ab1!xyz`):** rejected with "minimal 6 characters". The hint says 8, and the other three rules are green.
+
+![7-character password rejected](https://raw.githubusercontent.com/KristoferTooding1/kta25-homework8/main/evidence-pw-7chars.png)
+
+**6 characters (`Ab1!xy`):** same message.
+
+![6-character password rejected](https://raw.githubusercontent.com/KristoferTooding1/kta25-homework8/main/evidence-pw-6chars.png)
+
+**8 characters (`Ab1!xyzw`, control):** no password error.
+
+![8-character password accepted](https://raw.githubusercontent.com/KristoferTooding1/kta25-homework8/main/evidence-pw-8chars.png)
+
+Raw console/network logs from the session: https://github.com/KristoferTooding1/kta25-homework8/tree/main/logs
 
 **Logs**
 Console: no JavaScript error is thrown. Validation fails silently on the client. The only console errors are the unrelated `401 Unauthorized` session checks that appear on every anonymous page load.
